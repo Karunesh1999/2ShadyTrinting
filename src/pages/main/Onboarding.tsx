@@ -6,8 +6,6 @@ const SLIDES = [
   {
     id: 'tinting',
     title: 'Premium Window Tinting',
-    description:
-      'Precision-cut ceramic, carbon, dye, and clear UV films installed with a lifetime warranty for comfort, style, and privacy.',
     image: '/images/onboarding/onboarding-tinting.jpg',
     imageAlt: 'Black Mercedes sedan with dark tinted windows by 2Shady Tinting',
     tag: 'Heat & UV Rejection',
@@ -15,8 +13,6 @@ const SLIDES = [
   {
     id: 'protection',
     title: 'Paint Protection & Ceramic Coating',
-    description:
-      'Keep your finish glossy and shielded from rock chips, UV rays, and road debris with 9H ceramic coatings and self-healing PPF.',
     image: '/images/onboarding/onboarding-protection.jpg',
     imageAlt: 'Glossy red vehicle protected with ceramic coating at 2Shady Tinting',
     tag: 'Showroom Gloss',
@@ -24,8 +20,6 @@ const SLIDES = [
   {
     id: 'detailing',
     title: 'Professional Auto Detailing',
-    description:
-      'From thorough maintenance cleans to full multi-stage paint correction and steam sanitation — tailored packages starting at $250.',
     image: '/images/onboarding/onboarding-detailing.jpg',
     imageAlt: 'Freshly detailed black Lexus sedan at 2Shady Tinting',
     tag: 'Inside & Out',
@@ -99,9 +93,6 @@ export default function Onboarding() {
             <h1 className="font-display text-[30px] font-extrabold leading-[1.15] tracking-tight text-white">
               {slide.title}
             </h1>
-            <p className="mt-3 max-w-[320px] text-[14px] leading-relaxed text-white/85">
-              {slide.description}
-            </p>
           </motion.div>
         </AnimatePresence>
       </div>

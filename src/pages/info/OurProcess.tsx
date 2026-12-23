@@ -1,37 +1,30 @@
 import { Link } from 'react-router-dom';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { ASSETS } from '../../data/assets';
+import { VideoPlayer } from '../../components/ui/video-player';
 
 const STEPS = [
   {
     number: '01',
     title: 'Vehicle Inspection',
-    description:
-      'Bring your vehicle in and our team inspects glass, paint, and surface condition to recommend the right service package.',
     source: 'Official Process',
     image: ASSETS.windowTinting.mercedesDarkTint,
   },
   {
     number: '02',
     title: 'Surface Preparation',
-    description:
-      'Every install begins with thorough cleaning, decontamination, and paint correction where needed so film and coatings bond cleanly.',
     source: 'Official Process',
     image: ASSETS.paintProtection.ppfInstall,
   },
   {
     number: '03',
     title: 'Precision Application',
-    description:
-      'Window film, PPF, or ceramic coating is applied carefully with clean edges and no shortcuts, bubbles, or guesswork.',
     source: 'Official Process',
     image: ASSETS.ceramicCoating.redGloss,
   },
   {
     number: '04',
     title: 'Final Quality Inspection',
-    description:
-      'General step: Each finished vehicle is inspected under shop lighting for clean edges and smooth finish before your keys are handed back.',
     source: 'General Info',
     image: ASSETS.detailing.blackLexus,
   },
@@ -47,19 +40,13 @@ export default function OurProcess() {
             Inside the Shop
           </h2>
           <div className="grid grid-cols-2 gap-2">
-            <video
+            <VideoPlayer
               src={ASSETS.videos.howWeDoIt1}
-              controls
-              playsInline
-              preload="metadata"
-              className="aspect-[9/16] w-full rounded-xl bg-black object-cover"
+              className="aspect-[9/16] w-full"
             />
-            <video
+            <VideoPlayer
               src={ASSETS.videos.howWeDoIt2}
-              controls
-              playsInline
-              preload="metadata"
-              className="aspect-[9/16] w-full rounded-xl bg-black object-cover"
+              className="aspect-[9/16] w-full"
             />
           </div>
           <p className="mt-2 px-1 text-[10px] text-brand-muted">
@@ -92,9 +79,6 @@ export default function OurProcess() {
                 <h3 className="mt-1 text-[16px] font-bold text-brand-black">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-[12px] leading-relaxed text-brand-muted">
-                  {step.description}
-                </p>
               </div>
             </div>
           ))}
