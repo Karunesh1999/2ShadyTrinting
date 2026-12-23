@@ -2,12 +2,12 @@ import { Link, useParams } from 'react-router-dom';
 import { ExternalLink, Star } from 'lucide-react';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { EmptyState } from '../../components/common/EmptyState';
-import { REVIEWS } from '../../data/reviews';
+import { getAllReviews } from '../../data/reviews';
 import { BUSINESS } from '../../data/business';
 
 export default function ReviewDetail() {
   const { id } = useParams<{ id: string }>();
-  const review = REVIEWS.find((r) => r.id === id);
+  const review = getAllReviews().find((r) => r.id === id);
 
   if (!review) {
     return (
