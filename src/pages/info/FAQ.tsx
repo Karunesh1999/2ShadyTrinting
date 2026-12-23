@@ -12,15 +12,13 @@ export default function FAQ() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return FAQS.filter((f) => {
       const catMatch = category === 'All' || f.category === category;
       if (!catMatch) return false;
-      if (!q) return true;
-      return (
-        f.question.toLowerCase().includes(q) ||
-        f.answer.toLowerCase().includes(q)
-      );
+      if (terms.length === 0) return true;
+      const searchable = `${f.question} ${f.answer} ${f.category}`.toLowerCase();
+      return terms.every((term) => searchable.includes(term));
     });
   }, [query, category]);
 

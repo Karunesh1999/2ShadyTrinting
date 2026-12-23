@@ -104,23 +104,6 @@ export function ServiceDetailLayout({ service }: ServiceDetailLayoutProps) {
             </ul>
           </section>
 
-          <section className="rounded-card border border-brand-border bg-brand-surface p-4 shadow-card">
-            <h3 className="mb-3 text-[15px] font-bold text-brand-black">
-              Service Features
-            </h3>
-            <ul className="space-y-2">
-              {service.features.map((f) => (
-                <li
-                  key={f}
-                  className="flex items-start gap-2.5 rounded-xl bg-brand-bg px-3 py-2 text-[12px] font-medium text-brand-charcoal"
-                >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
           {relatedGallery.length > 0 && (
             <section>
               <div className="mb-2.5 flex items-center justify-between">

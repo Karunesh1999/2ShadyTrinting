@@ -12,17 +12,23 @@ export default function Services() {
   const [category, setCategory] = useState<ServiceCategoryId>('all');
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return SERVICES.filter((s) => {
       const matchCat = category === 'all' || s.category === category;
       if (!matchCat) return false;
-      if (!q) return true;
-      return (
-        s.title.toLowerCase().includes(q) ||
-        s.shortDescription.toLowerCase().includes(q) ||
-        s.categoryLabel.toLowerCase().includes(q) ||
-        s.features.some((f) => f.toLowerCase().includes(q))
-      );
+      if (terms.length === 0) return true;
+      const searchable = [
+        s.title,
+        s.shortDescription,
+        s.fullDescription,
+        s.categoryLabel,
+        s.badge ?? '',
+        ...s.benefits,
+        ...s.features,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return terms.every((term) => searchable.includes(term));
     });
   }, [query, category]);
 

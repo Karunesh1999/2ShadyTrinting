@@ -79,37 +79,30 @@ export default function About() {
               {
                 icon: Award,
                 title: 'Expert Installers',
-                desc: 'Experienced technicians delivering precise, professional installations every time.',
               },
               {
                 icon: Layers,
                 title: 'Premium Materials',
-                desc: 'Top-tier ceramic films and coatings sourced from industry-leading brands.',
               },
               {
                 icon: ShieldCheck,
                 title: 'Lifetime Warranty',
-                desc: 'All window film installations are backed by a lifetime warranty.',
               },
               {
                 icon: Clock,
                 title: 'Fast Turnaround',
-                desc: 'Most services are completed same-day or next-day.',
               },
-            ].map(({ icon: Icon, title, desc }) => (
+            ].map(({ icon: Icon, title }) => (
               <div
                 key={title}
-                className="flex gap-3 rounded-card border border-brand-border bg-brand-surface p-3.5 shadow-card"
+                className="flex items-center gap-3 rounded-card border border-brand-border bg-brand-surface p-3.5 shadow-card"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
                   <Icon className="h-4 w-4" />
                 </div>
-                <div>
-                  <h4 className="text-[14px] font-bold text-brand-black">
-                    {title}
-                  </h4>
-                  <p className="mt-0.5 text-[12px] text-brand-muted">{desc}</p>
-                </div>
+                <h4 className="text-[14px] font-bold text-brand-black">
+                  {title}
+                </h4>
               </div>
             ))}
           </section>

@@ -20,7 +20,8 @@ export function SearchBar({
         aria-hidden="true"
       />
       <input
-        type="search"
+        type="text"
+        inputMode="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
