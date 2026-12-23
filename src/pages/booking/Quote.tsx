@@ -16,6 +16,14 @@ import {
 import { MainLayout } from '../../components/layout/MainLayout';
 import { FormStepper } from '../../components/forms/FormStepper';
 import { PrimaryButton } from '../../components/common/PrimaryButton';
+import { DatePicker } from '../../components/ui/date-picker';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select';
 import {
   DETAILING_ADDON,
   DETAILING_PACKAGES,
@@ -361,16 +369,21 @@ export default function Quote() {
                     <label className="mb-1 block text-[12px] font-semibold text-brand-black">
                       Vehicle Type *
                     </label>
-                    <select
-                      {...register('vehicleType')}
-                      className="w-full rounded-xl border border-brand-border bg-brand-bg px-3 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+                    <Select
+                      value={watch('vehicleType') || ''}
+                      onValueChange={(val) => setValue('vehicleType', val, { shouldValidate: true })}
                     >
-                      {VEHICLE_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select vehicle type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {VEHICLE_TYPES.map((t) => (
+                          <SelectItem key={t} value={t}>
+                            {t}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
               )}
@@ -395,33 +408,41 @@ export default function Quote() {
                         <label className="mb-1 block text-[11px] font-semibold text-brand-charcoal">
                           Film Type
                         </label>
-                        <select
-                          {...register('tintFilmType')}
-                          className="w-full rounded-xl border border-brand-border bg-brand-surface px-3 py-2 text-sm"
+                        <Select
+                          value={watch('tintFilmType') || ''}
+                          onValueChange={(val) => setValue('tintFilmType', val)}
                         >
-                          <option value="">Not sure yet</option>
-                          {TINT_FILM_OPTIONS.map((f) => (
-                            <option key={f.id} value={f.name}>
-                              {f.name}
-                            </option>
-                          ))}
-                        </select>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Not sure yet" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {TINT_FILM_OPTIONS.map((f) => (
+                              <SelectItem key={f.id} value={f.name}>
+                                {f.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
                       <div>
                         <label className="mb-1 block text-[11px] font-semibold text-brand-charcoal">
                           Preferred VLT Shade
                         </label>
-                        <select
-                          {...register('tintShade')}
-                          className="w-full rounded-xl border border-brand-border bg-brand-surface px-3 py-2 text-sm"
+                        <Select
+                          value={watch('tintShade') || ''}
+                          onValueChange={(val) => setValue('tintShade', val)}
                         >
-                          <option value="">Recommend a legal shade</option>
-                          {VLT_SHADE_OPTIONS.map((v) => (
-                            <option key={v.vlt} value={`${v.label} (${v.description})`}>
-                              {v.label} — {v.description}
-                            </option>
-                          ))}
-                        </select>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Recommend a legal shade" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {VLT_SHADE_OPTIONS.map((v) => (
+                              <SelectItem key={v.vlt} value={`${v.label} (${v.description})`}>
+                                {v.label} — {v.description}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
                     </div>
                   )}
@@ -431,17 +452,21 @@ export default function Quote() {
                       <h3 className="text-[13px] font-bold text-brand-black">
                         Detailing Package
                       </h3>
-                      <select
-                        {...register('detailingPackage')}
-                        className="w-full rounded-xl border border-brand-border bg-brand-surface px-3 py-2 text-sm"
+                      <Select
+                        value={watch('detailingPackage') || ''}
+                        onValueChange={(val) => setValue('detailingPackage', val)}
                       >
-                        <option value="">Select a package (optional)</option>
-                        {DETAILING_PACKAGES.map((p) => (
-                          <option key={p.id} value={p.name}>
-                            {p.name} — {p.priceLabel}
-                          </option>
-                        ))}
-                      </select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a package (optional)" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {DETAILING_PACKAGES.map((p) => (
+                            <SelectItem key={p.id} value={p.name}>
+                              {p.name} — {p.priceLabel}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <label className="flex items-center gap-2.5 text-[12px] font-medium text-brand-charcoal">
                         <input
                           type="checkbox"
@@ -458,20 +483,24 @@ export default function Quote() {
                       <h3 className="text-[13px] font-bold text-brand-black">
                         Protection Coverage
                       </h3>
-                      <select
-                        {...register('ppfCoverage')}
-                        className="w-full rounded-xl border border-brand-border bg-brand-surface px-3 py-2 text-sm"
+                      <Select
+                        value={watch('ppfCoverage') || ''}
+                        onValueChange={(val) => setValue('ppfCoverage', val)}
                       >
-                        <option value="">Not sure yet</option>
-                        <option value="Full Front (Bumper, Hood, Mirrors)">
-                          Full Front (Bumper, Hood, Mirrors)
-                        </option>
-                        <option value="Full Body PPF">Full Body PPF</option>
-                        <option value="Ceramic Coating">Ceramic Coating</option>
-                        <option value="Paint Correction + Ceramic">
-                          Paint Correction + Ceramic
-                        </option>
-                      </select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Not sure yet" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Full Front (Bumper, Hood, Mirrors)">
+                            Full Front (Bumper, Hood, Mirrors)
+                          </SelectItem>
+                          <SelectItem value="Full Body PPF">Full Body PPF</SelectItem>
+                          <SelectItem value="Ceramic Coating">Ceramic Coating</SelectItem>
+                          <SelectItem value="Paint Correction + Ceramic">
+                            Paint Correction + Ceramic
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                   )}
 
@@ -593,10 +622,10 @@ export default function Quote() {
                     <label className="mb-1 block text-[12px] font-semibold text-brand-black">
                       Preferred Date (Optional)
                     </label>
-                    <input
-                      type="date"
-                      {...register('preferredDate')}
-                      className="w-full rounded-xl border border-brand-border bg-brand-bg px-3 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+                    <DatePicker
+                      value={watch('preferredDate') || ''}
+                      onChange={(val) => setValue('preferredDate', val)}
+                      placeholder="Select preferred date..."
                     />
                   </div>
 

@@ -24,11 +24,6 @@ export default function Gallery() {
       <div className="space-y-4 px-4 pt-4">
         <GalleryFilter selected={category} onSelect={setCategory} />
 
-        <p className="text-[12px] text-brand-muted">
-          Showing <strong className="text-brand-black">{filtered.length}</strong>{' '}
-          original photos from 2Shady Tinting &amp; Detailing.
-        </p>
-
         {filtered.length > 0 ? (
           <GalleryGrid items={filtered} />
         ) : (

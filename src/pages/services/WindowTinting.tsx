@@ -8,6 +8,9 @@ import { BUSINESS } from '../../data/business';
 
 export default function WindowTinting() {
   const [selectedVlt, setSelectedVlt] = useState(35);
+  const [selectedFilm, setSelectedFilm] = useState(
+    TINT_FILM_OPTIONS.find((f) => f.badge)?.id ?? TINT_FILM_OPTIONS[0].id
+  );
 
   const activeShade =
     VLT_SHADE_OPTIONS.find((s) => s.vlt === selectedVlt) ?? VLT_SHADE_OPTIONS[2];
@@ -52,9 +55,7 @@ export default function WindowTinting() {
             <h2 className="mt-1.5 font-display text-[22px] font-extrabold text-white">
               Automotive Window Tinting
             </h2>
-            <p className="mt-1 text-[12px] text-neutral-200">
-              Heat rejection, UV protection, and a sleek look backed by a lifetime warranty.
-            </p>
+         
           </div>
         </div>
 
@@ -73,7 +74,7 @@ export default function WindowTinting() {
               >
                 <Icon className="h-4 w-4 text-brand-red" />
                 <h3 className="mt-2 text-[13px] font-bold text-brand-black">{title}</h3>
-                <p className="mt-0.5 text-[11px] text-brand-muted">{desc}</p>
+               
               </div>
             ))}
           </section>
@@ -81,33 +82,40 @@ export default function WindowTinting() {
           {/* Film Options */}
           <section className="space-y-3">
             <h3 className="text-[18px] font-bold text-brand-black">Film Options</h3>
-            {TINT_FILM_OPTIONS.map((film) => (
-              <div
-                key={film.id}
-                className={`rounded-card border bg-brand-surface p-4 shadow-card ${
-                  film.badge ? 'border-brand-red/60' : 'border-brand-border'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-[15px] font-bold text-brand-black">{film.name}</h4>
-                  {film.badge && (
-                    <span className="rounded-full bg-brand-red/10 px-2.5 py-0.5 text-[10px] font-bold text-brand-red">
-                      {film.badge}
-                    </span>
-                  )}
-                </div>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {film.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="rounded-full bg-brand-bg px-2.5 py-1 text-[10px] font-semibold text-brand-charcoal"
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {TINT_FILM_OPTIONS.map((film) => {
+              const isSelected = selectedFilm === film.id;
+              return (
+                <button
+                  key={film.id}
+                  type="button"
+                  onClick={() => setSelectedFilm(film.id)}
+                  className={`w-full rounded-card border bg-brand-surface p-4 text-left shadow-card transition-colors ${
+                    isSelected
+                      ? 'border-brand-red/60 ring-1 ring-brand-red/20'
+                      : 'border-brand-border hover:border-brand-charcoal/30'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-[15px] font-bold text-brand-black">{film.name}</h4>
+                    {film.badge && (
+                      <span className="rounded-full bg-brand-red/10 px-2.5 py-0.5 text-[10px] font-bold text-brand-red">
+                        {film.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {film.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="rounded-full bg-brand-bg px-2.5 py-1 text-[10px] font-semibold text-brand-charcoal"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+                </button>
+              );
+            })}
           </section>
 
           {/* Interactive VLT Selector */}

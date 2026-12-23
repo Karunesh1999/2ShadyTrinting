@@ -9,7 +9,6 @@ import {
   Info,
   HelpCircle,
   Settings,
-  Play,
 } from 'lucide-react';
 import { MainLayout } from '../../components/layout/MainLayout';
 import { HeroBanner } from '../../components/home/HeroBanner';
@@ -29,7 +28,6 @@ export default function Home() {
       <section className="px-4 pt-6">
         <SectionHeader
           title="Featured Services"
-          subtitle="Popular upgrades for daily drivers & enthusiasts"
           actionLabel="View All"
           actionTo="/services"
         />
@@ -60,7 +58,7 @@ export default function Home() {
             <Link
               key={item.to}
               to={item.to}
-              className="group relative flex h-60 w-44 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-brand-border bg-brand-black p-2.5 shadow-card transition hover:border-brand-red/40"
+              className="group relative flex h-60 w-44 shrink-0 flex-col justify-end overflow-hidden rounded-2xl border border-brand-border bg-brand-black p-2.5 shadow-card transition hover:border-brand-red/40"
             >
               <video
                 src={item.video}
@@ -70,15 +68,6 @@ export default function Home() {
                 playsInline
                 className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
               />
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-brand-black shadow-sm backdrop-blur-sm">
-                  <Clock className="h-2.5 w-2.5" />
-                  {item.duration}
-                </span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-brand-black shadow-sm backdrop-blur-sm">
-                  <Play className="h-2.5 w-2.5 fill-current" />
-                </span>
-              </div>
               <div className="relative z-10 rounded-xl bg-white/95 p-2 shadow-sm backdrop-blur-sm">
                 <h3 className="text-[11px] font-bold leading-tight text-brand-black">
                   {item.title}
@@ -131,9 +120,7 @@ export default function Home() {
                 <Icon className="h-4 w-4" />
               </div>
               <h3 className="text-[13px] font-bold text-brand-black">{title}</h3>
-              <p className="mt-0.5 text-[11px] leading-snug text-brand-muted">
-                {desc}
-              </p>
+             
             </div>
           ))}
         </div>

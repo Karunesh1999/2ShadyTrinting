@@ -6,6 +6,14 @@ import { toast } from 'sonner';
 import { Clock, Info, Calendar } from 'lucide-react';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { PrimaryButton } from '../../components/common/PrimaryButton';
+import { DatePicker } from '../../components/ui/date-picker';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select';
 import { APPOINTMENT_SERVICE_OPTIONS } from '../../data/services';
 import { BUSINESS } from '../../data/business';
 import { appointmentSchema } from '../../utils/validation';
@@ -101,17 +109,21 @@ export default function Appointment() {
             <label className="mb-1 block text-[12px] font-semibold text-brand-black">
               Select Service *
             </label>
-            <select
-              {...register('service')}
-              className="w-full rounded-xl border border-brand-border bg-brand-bg px-3 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+            <Select
+              value={watch('service') || ''}
+              onValueChange={(val) => setValue('service', val, { shouldValidate: true })}
             >
-              <option value="">Choose a service...</option>
-              {APPOINTMENT_SERVICE_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger>
+                <SelectValue placeholder="Choose a service..." />
+              </SelectTrigger>
+              <SelectContent>
+                {APPOINTMENT_SERVICE_OPTIONS.map((opt) => (
+                  <SelectItem key={opt} value={opt}>
+                    {opt}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             {errors.service && (
               <p className="mt-1 text-[11px] text-brand-red">
                 {errors.service.message}
@@ -178,13 +190,14 @@ export default function Appointment() {
                 <Calendar className="h-3.5 w-3.5 text-brand-red" />
                 Preferred Date *
               </label>
-              <input
-                type="date"
-                min={minDate}
-                {...register('preferredDate', {
-                  onChange: () => setValue('preferredTime', ''),
-                })}
-                className="w-full rounded-xl border border-brand-border bg-brand-bg px-3 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+              <DatePicker
+                value={watch('preferredDate') || ''}
+                minDate={new Date(minDate + 'T00:00:00')}
+                onChange={(val) => {
+                  setValue('preferredDate', val, { shouldValidate: true });
+                  setValue('preferredTime', '');
+                }}
+                placeholder="Select date..."
               />
               {errors.preferredDate && (
                 <p className="mt-1 text-[11px] text-brand-red">
@@ -197,20 +210,24 @@ export default function Appointment() {
                 <Clock className="h-3.5 w-3.5 text-brand-red" />
                 Preferred Time *
               </label>
-              <select
-                {...register('preferredTime')}
+              <Select
+                value={watch('preferredTime') || ''}
+                onValueChange={(val) => setValue('preferredTime', val, { shouldValidate: true })}
                 disabled={closed}
-                className="w-full rounded-xl border border-brand-border bg-brand-bg px-3 py-2.5 text-sm focus:border-brand-red focus:outline-none disabled:opacity-50"
               >
-                <option value="">
-                  {closed ? 'Closed on Sunday' : 'Select time...'}
-                </option>
-                {availableTimeSlots.map((slot) => (
-                  <option key={slot} value={slot}>
-                    {slot}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={closed ? 'Closed on Sunday' : 'Select time...'}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableTimeSlots.map((slot) => (
+                    <SelectItem key={slot} value={slot}>
+                      {slot}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               {errors.preferredTime && (
                 <p className="mt-1 text-[11px] text-brand-red">
                   {errors.preferredTime.message}

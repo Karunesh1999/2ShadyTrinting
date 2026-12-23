@@ -92,22 +92,33 @@ export function BottomNavigation() {
               className="flex h-full items-center justify-center focus:outline-none"
             >
               {({ isActive }) => (
-                <motion.div
-                  animate={{
-                    y: isActive ? -26 : 0,
-                    scale: isActive ? 1.08 : 1,
-                  }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                  className="flex flex-col items-center justify-center"
-                >
-                  <Icon
-                    className={`h-[21px] w-[21px] transition-colors ${
+                <div className="flex flex-col items-center justify-center gap-0.5">
+                  <motion.div
+                    animate={{
+                      y: isActive ? -22 : 0,
+                      scale: isActive ? 1.08 : 1,
+                    }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                    className="flex items-center justify-center"
+                  >
+                    <Icon
+                      className={`h-[19px] w-[19px] transition-colors ${
+                        isActive
+                          ? 'stroke-[2.3] text-brand-red'
+                          : 'stroke-[1.9] text-white/75 hover:text-white'
+                      }`}
+                    />
+                  </motion.div>
+                  <span
+                    className={`text-[10px] leading-none transition-colors ${
                       isActive
-                        ? 'stroke-[2.3] text-brand-red'
-                        : 'stroke-[1.9] text-white/75 hover:text-white'
+                        ? 'font-bold text-white'
+                        : 'font-medium text-white/70'
                     }`}
-                  />
-                </motion.div>
+                  >
+                    {label}
+                  </span>
+                </div>
               )}
             </NavLink>
           ))}
