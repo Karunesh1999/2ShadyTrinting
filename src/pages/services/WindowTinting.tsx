@@ -66,7 +66,7 @@ export default function WindowTinting() {
               { icon: Shield, title: 'UV Protection', desc: '99% UV rays eliminated' },
               { icon: EyeOff, title: 'Privacy', desc: 'Reduce visibility from outside' },
               { icon: Eye, title: 'Glare Reduction', desc: 'Safer, cooler driving' },
-            ].map(({ icon: Icon, title, desc }) => (
+            ].map(({ icon: Icon, title }) => (
               <div
                 key={title}
                 className="rounded-card border border-brand-border bg-brand-surface p-3.5 shadow-card"

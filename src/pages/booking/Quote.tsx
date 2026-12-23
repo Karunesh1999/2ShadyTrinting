@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Paperclip,
   Phone,
-  ShieldAlert,
 } from 'lucide-react';
 import { MainLayout } from '../../components/layout/MainLayout';
 import { FormStepper } from '../../components/forms/FormStepper';
@@ -231,7 +230,7 @@ export default function Quote() {
       headerVariant="secondary"
       title="Get a Free Quote"
       subtitle="No-obligation estimate from Brockton's pros"
-      showBack={false}
+      showBack
     >
       <div className="space-y-4 px-4 pt-4">
         <FormStepper steps={STEPS} currentStep={step} />
@@ -368,7 +367,13 @@ export default function Quote() {
                     </label>
                     <Select
                       value={watch('vehicleType') || ''}
-                      onValueChange={(val) => setValue('vehicleType', val, { shouldValidate: true })}
+                      onValueChange={(val) =>
+                        setValue(
+                          'vehicleType',
+                          val as (typeof VEHICLE_TYPES)[number],
+                          { shouldValidate: true }
+                        )
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Select vehicle type" />

@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import {
+  CalendarCheck,
   Car,
   ChevronRight,
-  ExternalLink,
   FileText,
-  Globe,
   HelpCircle,
   Info,
   Mail,
@@ -14,7 +13,6 @@ import {
   Star,
 } from 'lucide-react';
 import { MainLayout } from '../../components/layout/MainLayout';
-import { ASSETS } from '../../data/assets';
 import { BUSINESS } from '../../data/business';
 
 const DUMMY_USER = {
@@ -114,6 +112,7 @@ export default function Profile() {
         {/* Settings & Info Links */}
         <div className="overflow-hidden rounded-card border border-brand-border bg-brand-surface shadow-card">
           {[
+            { label: 'My Bookings', to: '/my-bookings', icon: CalendarCheck },
             { label: 'About Us', to: '/about', icon: Info },
             { label: 'Our Process', to: '/our-process', icon: Shield },
             { label: 'Contact Us', to: '/contact', icon: Phone },
@@ -137,18 +136,7 @@ export default function Profile() {
           ))}
         </div>
 
-        <a
-          href={BUSINESS.websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-card border border-brand-border bg-brand-surface px-4 py-3.5 text-[13px] font-semibold text-brand-black shadow-card transition hover:border-brand-red/30"
-        >
-          <span className="flex items-center gap-3">
-            <Globe className="h-4 w-4 text-brand-red" />
-            Visit Official Website
-          </span>
-          <ExternalLink className="h-4 w-4 text-brand-muted" />
-        </a>
+
 
         <p className="pt-2 text-center text-[11px] text-brand-muted">
           © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.

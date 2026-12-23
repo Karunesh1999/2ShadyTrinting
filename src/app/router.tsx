@@ -19,6 +19,7 @@ const ServiceDetail = lazy(() => import('../pages/services/ServiceDetail'));
 const GalleryDetail = lazy(() => import('../pages/gallery/GalleryDetail'));
 const ReviewDetail = lazy(() => import('../pages/reviews/ReviewDetail'));
 const Appointment = lazy(() => import('../pages/booking/Appointment'));
+const MyBookings = lazy(() => import('../pages/booking/MyBookings'));
 const BookingConfirmation = lazy(() => import('../pages/booking/BookingConfirmation'));
 const About = lazy(() => import('../pages/info/About'));
 const OurProcess = lazy(() => import('../pages/info/OurProcess'));
@@ -55,6 +56,7 @@ export function AppRouter() {
         <Route path="/reviews/:id" element={<ReviewDetail />} />
         <Route path="/quote" element={<Quote />} />
         <Route path="/appointment" element={<Appointment />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
         <Route path="/booking-confirmation" element={<BookingConfirmation />} />
         <Route path="/about" element={<About />} />
         <Route path="/our-process" element={<OurProcess />} />

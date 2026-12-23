@@ -42,3 +42,17 @@ export interface SubmissionResult {
   message: string;
   submittedAt: string;
 }
+
+export type BookingStatus =
+  | 'Pending'
+  | 'Confirmed'
+  | 'In Progress'
+  | 'Completed'
+  | 'Cancelled';
+
+export interface SavedBooking extends AppointmentFormData {
+  id: string;
+  referenceId: string;
+  status: BookingStatus;
+  createdAt: string;
+}

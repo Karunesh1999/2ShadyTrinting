@@ -4,16 +4,12 @@ import {
   Clock,
   ShieldCheck,
   Layers,
-  Wrench,
-  ChevronRight,
-  Settings,
 } from 'lucide-react';
 import { MainLayout } from '../../components/layout/MainLayout';
 import { HeroBanner } from '../../components/home/HeroBanner';
 import { QuickServiceGrid } from '../../components/home/QuickServiceGrid';
 import { LatestProjects } from '../../components/home/LatestProjects';
 import { SectionHeader } from '../../components/common/SectionHeader';
-import { ASSETS } from '../../data/assets';
 
 export default function Home() {
   return (
@@ -108,7 +104,7 @@ export default function Home() {
               title: '3K+ Vehicles',
               desc: '4.9★ across 518 Google reviews',
             },
-          ].map(({ icon: Icon, title, desc }) => (
+          ].map(({ icon: Icon, title }) => (
             <div
               key={title}
               className="rounded-card border border-brand-border bg-brand-surface p-3.5 shadow-card"

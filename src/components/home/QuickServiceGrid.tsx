@@ -23,7 +23,6 @@ export function QuickServiceGrid() {
               : 'badge' in item && item.badge
               ? item.badge
               : 'View';
-          const rightSub = 'price' in item && item.price ? 'starting' : 'service';
 
           return (
             <Link

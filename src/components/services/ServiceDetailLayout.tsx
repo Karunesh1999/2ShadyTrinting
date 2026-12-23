@@ -1,16 +1,12 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
-  ChevronDown,
   Calendar,
   Award,
   FileText,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
 import type { ServiceItem } from '../../types/service';
 import { GALLERY_ITEMS } from '../../data/gallery';
-import { FAQS } from '../../data/faq';
 import { SecondaryLayout } from '../layout/SecondaryLayout';
 
 interface ServiceDetailLayoutProps {
@@ -18,13 +14,9 @@ interface ServiceDetailLayoutProps {
 }
 
 export function ServiceDetailLayout({ service }: ServiceDetailLayoutProps) {
-  const [openFaq, setOpenFaq] = useState<string | null>(null);
-
   const relatedGallery = GALLERY_ITEMS.filter((g) =>
     service.galleryCategories.includes(g.category)
   ).slice(0, 4);
-
-  const relatedFaqs = FAQS.filter((f) => service.faqIds?.includes(f.id));
 
   const bottomBar = (
     <div className="flex gap-2.5">

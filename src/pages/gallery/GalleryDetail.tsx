@@ -1,9 +1,8 @@
 import { useRef } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft,
   ChevronRight,
-  FileText,
   Share2,
   X,
 } from 'lucide-react';

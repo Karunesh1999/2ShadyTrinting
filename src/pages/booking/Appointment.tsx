@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import { Clock, Info, Calendar } from 'lucide-react';
+import { Clock, Calendar } from 'lucide-react';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { PrimaryButton } from '../../components/common/PrimaryButton';
 import { DatePicker } from '../../components/ui/date-picker';
@@ -19,6 +19,7 @@ import { BUSINESS } from '../../data/business';
 import { appointmentSchema } from '../../utils/validation';
 import { isDateClosed, isDateSaturday } from '../../utils/formatters';
 import { submitAppointmentRequest } from '../../services/api';
+import { saveBooking } from '../../utils/bookingsStorage';
 import type { AppointmentFormData } from '../../types/booking';
 
 export default function Appointment() {
@@ -34,7 +35,12 @@ export default function Appointment() {
   }, [searchParams]);
 
   const serviceOptions = useMemo(() => {
-    if (initialService && !APPOINTMENT_SERVICE_OPTIONS.includes(initialService)) {
+    if (
+      initialService &&
+      !APPOINTMENT_SERVICE_OPTIONS.includes(
+        initialService as (typeof APPOINTMENT_SERVICE_OPTIONS)[number]
+      )
+    ) {
       return [initialService, ...APPOINTMENT_SERVICE_OPTIONS];
     }
     return APPOINTMENT_SERVICE_OPTIONS;
@@ -78,6 +84,7 @@ export default function Appointment() {
     setSubmitting(true);
     try {
       const result = await submitAppointmentRequest(data);
+      saveBooking(data, result);
       toast.success(
         result.mode === 'live'
           ? 'Appointment request received!'

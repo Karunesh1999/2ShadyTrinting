@@ -51,7 +51,7 @@ export function DatePicker({
             }
           }}
           disabled={minDate ? { before: minDate } : undefined}
-          initialFocus
+          autoFocus
         />
       </PopoverContent>
     </Popover>
