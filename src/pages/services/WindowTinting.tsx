@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, FileText, Shield, Sun, EyeOff, Sparkles } from 'lucide-react';
+import { Calendar, FileText, Shield, Sun, EyeOff, Eye } from 'lucide-react';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { ASSETS } from '../../data/assets';
 import { TINT_FILM_OPTIONS, VLT_SHADE_OPTIONS } from '../../data/services';
@@ -65,7 +65,7 @@ export default function WindowTinting() {
               { icon: Sun, title: 'Heat Rejection', desc: 'Up to 60% solar heat blocked' },
               { icon: Shield, title: 'UV Protection', desc: '99% UV rays eliminated' },
               { icon: EyeOff, title: 'Privacy', desc: 'Reduce visibility from outside' },
-              { icon: Sparkles, title: 'Glare Reduction', desc: 'Safer, cooler driving' },
+              { icon: Eye, title: 'Glare Reduction', desc: 'Safer, cooler driving' },
             ].map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}

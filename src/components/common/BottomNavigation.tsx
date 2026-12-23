@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Home, Grid2x2, Images, User } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -9,6 +10,8 @@ const NAV_ITEMS = [
   { label: 'Profile', to: '/profile', icon: User },
 ] as const;
 
+let lastActiveLeftPercent: number | null = null;
+
 export function BottomNavigation() {
   const { pathname } = useLocation();
   const activeIndex = NAV_ITEMS.findIndex((item) => pathname.startsWith(item.to));
@@ -16,6 +19,13 @@ export function BottomNavigation() {
 
   // Each tab occupies 25% of the floating bar width
   const leftPercent = (hasActiveTab ? activeIndex : 0) * 25 + 12.5;
+  const initialLeftPercent = lastActiveLeftPercent ?? leftPercent;
+
+  useEffect(() => {
+    if (hasActiveTab) {
+      lastActiveLeftPercent = leftPercent;
+    }
+  }, [hasActiveTab, leftPercent]);
 
   return (
     <div className="pointer-events-none fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 px-2 pb-3 safe-pb md:max-w-[460px] xl:max-w-[440px]">
@@ -39,6 +49,7 @@ export function BottomNavigation() {
                 borderTopLeftRadius: 26,
                 borderBottomLeftRadius: 26,
               }}
+              initial={{ width: `max(0px, calc(${initialLeftPercent}% - 33px))` }}
               animate={{ width: `max(0px, calc(${leftPercent}% - 33px))` }}
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
             />
@@ -86,6 +97,7 @@ export function BottomNavigation() {
               boxShadow:
                 '0 8px 20px rgba(217, 35, 50, 0.22), 0 4px 10px rgba(17, 17, 17, 0.18)',
             }}
+            initial={{ left: `${initialLeftPercent}%` }}
             animate={{ left: `${leftPercent}%` }}
             transition={{ type: 'spring', stiffness: 360, damping: 30 }}
           />

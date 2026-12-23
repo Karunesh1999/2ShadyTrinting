@@ -33,9 +33,6 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               <p className="truncate text-[12px] font-semibold text-brand-black">
                 {item.title}
               </p>
-              <p className="truncate text-[10px] text-brand-muted">
-                {item.categoryLabel}
-              </p>
             </div>
           </Link>
         );

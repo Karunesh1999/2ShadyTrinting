@@ -3,7 +3,7 @@ import {
   Award,
   Clock,
   ShieldCheck,
-  Sparkles,
+  Layers,
   Wrench,
   ChevronRight,
   Settings,
@@ -94,7 +94,7 @@ export default function Home() {
               desc: 'All window film installs covered',
             },
             {
-              icon: Sparkles,
+              icon: Layers,
               title: 'Premium Materials',
               desc: 'Top-tier films & 9H coatings',
             },

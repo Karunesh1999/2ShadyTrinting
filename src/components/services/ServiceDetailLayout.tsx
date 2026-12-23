@@ -4,7 +4,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Calendar,
-  Sparkles,
+  Award,
   FileText,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -86,7 +86,7 @@ export function ServiceDetailLayout({ service }: ServiceDetailLayoutProps) {
 
           <section className="rounded-card border border-brand-border bg-brand-surface p-4 shadow-card">
             <div className="mb-3 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-brand-red" />
+              <Award className="h-4 w-4 text-brand-red" />
               <h3 className="text-[15px] font-bold text-brand-black">
                 Key Benefits
               </h3>

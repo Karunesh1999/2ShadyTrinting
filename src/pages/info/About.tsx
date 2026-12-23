@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Award, Clock, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
+import { Award, Clock, ShieldCheck, Layers, ChevronRight } from 'lucide-react';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { ASSETS } from '../../data/assets';
 import { BUSINESS } from '../../data/business';
@@ -82,7 +82,7 @@ export default function About() {
                 desc: 'Experienced technicians delivering precise, professional installations every time.',
               },
               {
-                icon: Sparkles,
+                icon: Layers,
                 title: 'Premium Materials',
                 desc: 'Top-tier ceramic films and coatings sourced from industry-leading brands.',
               },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
@@ -23,7 +23,22 @@ import type { AppointmentFormData } from '../../types/booking';
 
 export default function Appointment() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [submitting, setSubmitting] = useState(false);
+
+  const initialService = useMemo(() => {
+    const param = searchParams.get('service')?.trim() || '';
+    if (!param) return '';
+    if (param.toLowerCase() === 'window tinting') return 'Car Window Tinting';
+    return param;
+  }, [searchParams]);
+
+  const serviceOptions = useMemo(() => {
+    if (initialService && !APPOINTMENT_SERVICE_OPTIONS.includes(initialService)) {
+      return [initialService, ...APPOINTMENT_SERVICE_OPTIONS];
+    }
+    return APPOINTMENT_SERVICE_OPTIONS;
+  }, [initialService]);
 
   const {
     register,
@@ -34,7 +49,7 @@ export default function Appointment() {
   } = useForm<AppointmentFormData>({
     resolver: zodResolver(appointmentSchema),
     defaultValues: {
-      service: '',
+      service: initialService,
       vehicleYear: '',
       vehicleMake: '',
       vehicleModel: '',
@@ -106,7 +121,7 @@ export default function Appointment() {
                 <SelectValue placeholder="Choose a service..." />
               </SelectTrigger>
               <SelectContent>
-                {APPOINTMENT_SERVICE_OPTIONS.map((opt) => (
+                {serviceOptions.map((opt) => (
                   <SelectItem key={opt} value={opt}>
                     {opt}
                   </SelectItem>
