@@ -81,12 +81,7 @@ export default function Profile() {
             >
               <span className="flex items-center gap-3">
                 <Star className="h-4 w-4 text-brand-muted" />
-                <span>
-                  Reviews
-                  <span className="ml-2 text-[11px] font-normal text-brand-muted">
-                    4.9★ · 518+ Reviews
-                  </span>
-                </span>
+                <span>Reviews</span>
               </span>
               <ChevronRight className="h-4 w-4 text-brand-muted" />
             </Link>
@@ -97,12 +92,7 @@ export default function Profile() {
             >
               <span className="flex items-center gap-3">
                 <FileText className="h-4 w-4 text-brand-muted" />
-                <span>
-                  Get a Quote
-                  <span className="ml-2 text-[11px] font-normal text-brand-muted">
-                    Free custom estimate
-                  </span>
-                </span>
+                <span>Get a Quote</span>
               </span>
               <ChevronRight className="h-4 w-4 text-brand-muted" />
             </Link>

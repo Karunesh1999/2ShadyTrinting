@@ -9,8 +9,7 @@ export default function Splash() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const done = window.localStorage.getItem('2shady_onboarding_done');
-      navigate(done === 'true' ? '/home' : '/onboarding', { replace: true });
+      navigate('/onboarding', { replace: true });
     }, 1700);
     return () => window.clearTimeout(timer);
   }, [navigate]);

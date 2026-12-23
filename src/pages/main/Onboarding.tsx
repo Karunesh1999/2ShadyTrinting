@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { ASSETS } from '../../data/assets';
-import { PrimaryButton } from '../../components/common/PrimaryButton';
 
 const SLIDES = [
   {
@@ -11,7 +8,7 @@ const SLIDES = [
     title: 'Premium Window Tinting',
     description:
       'Precision-cut ceramic, carbon, dye, and clear UV films installed with a lifetime warranty for comfort, style, and privacy.',
-    image: ASSETS.windowTinting.mercedesDarkTint,
+    image: '/images/onboarding/onboarding-tinting.jpg',
     imageAlt: 'Black Mercedes sedan with dark tinted windows by 2Shady Tinting',
     tag: 'Heat & UV Rejection',
   },
@@ -20,7 +17,7 @@ const SLIDES = [
     title: 'Paint Protection & Ceramic Coating',
     description:
       'Keep your finish glossy and shielded from rock chips, UV rays, and road debris with 9H ceramic coatings and self-healing PPF.',
-    image: ASSETS.ceramicCoating.redGloss,
+    image: '/images/onboarding/onboarding-protection.jpg',
     imageAlt: 'Glossy red vehicle protected with ceramic coating at 2Shady Tinting',
     tag: 'Showroom Gloss',
   },
@@ -29,7 +26,7 @@ const SLIDES = [
     title: 'Professional Auto Detailing',
     description:
       'From thorough maintenance cleans to full multi-stage paint correction and steam sanitation — tailored packages starting at $250.',
-    image: ASSETS.detailing.blackLexus,
+    image: '/images/onboarding/onboarding-detailing.jpg',
     imageAlt: 'Freshly detailed black Lexus sedan at 2Shady Tinting',
     tag: 'Inside & Out',
   },
@@ -56,83 +53,85 @@ export default function Onboarding() {
   const isLast = index === SLIDES.length - 1;
 
   return (
-    <div className="app-shell flex flex-col bg-brand-surface">
-      <div className="flex items-center justify-between px-5 pt-4 safe-pt">
-        <img
-          src={ASSETS.logo.main}
-          alt="2Shady Tinting"
-          className="h-8 w-auto object-contain"
+    <div className="app-shell relative flex min-h-dvh flex-col overflow-hidden bg-brand-charcoal text-white">
+      {/* Full-bleed background image */}
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={slide.id}
+          src={slide.image}
+          alt={slide.imageAlt}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35 }}
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <button
-          type="button"
-          onClick={finish}
-          className="rounded-full px-3 py-1.5 text-[13px] font-semibold text-brand-muted transition hover:bg-neutral-100 hover:text-brand-black"
-        >
-          Skip
-        </button>
+      </AnimatePresence>
+
+      {/* Top-to-bottom dark gradient overlay for legibility */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/85 via-black/35 to-black/75" />
+
+      {/* Top bar with Skip on non-final slides */}
+      <div className="relative z-10 flex items-center justify-end px-5 pt-4 safe-pt">
+        {!isLast ? (
+          <button
+            type="button"
+            onClick={finish}
+            className="rounded-full px-3 py-1.5 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white"
+          >
+            Skip
+          </button>
+        ) : (
+          <div className="h-[33px]" />
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pb-6 pt-4 safe-pb">
-        <div className="relative flex-1 overflow-hidden rounded-hero border border-brand-border bg-neutral-100 shadow-card">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={slide.id}
-              src={slide.image}
-              alt={slide.imageAlt}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.35 }}
-              className="h-full min-h-[340px] w-full object-cover"
-            />
-          </AnimatePresence>
-          <span className="absolute left-3.5 top-3.5 rounded-full bg-brand-black/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-            {slide.tag}
-          </span>
-        </div>
-
+      {/* Top-left headline & description */}
+      <div className="relative z-10 px-6 pt-3">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="mt-6 text-center"
           >
-            <h1 className="font-display text-[24px] font-extrabold leading-tight text-brand-black">
+            <h1 className="font-display text-[30px] font-extrabold leading-[1.15] tracking-tight text-white">
               {slide.title}
             </h1>
-            <p className="mt-2.5 text-[13px] leading-relaxed text-brand-muted">
+            <p className="mt-3 max-w-[320px] text-[14px] leading-relaxed text-white/85">
               {slide.description}
             </p>
           </motion.div>
         </AnimatePresence>
+      </div>
 
-        <div className="mt-6 flex items-center justify-center gap-2">
+      {/* Spacer */}
+      <div className="flex-1" />
+
+      {/* Bottom progress bars & full-width pill CTA */}
+      <div className="relative z-10 px-6 pb-8 pt-4 safe-pb">
+        <div className="mb-5 flex items-center justify-center gap-2">
           {SLIDES.map((s, i) => (
             <button
               key={s.id}
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                i === index ? 'w-7 bg-brand-red' : 'w-2 bg-brand-border'
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === index ? 'w-7 bg-brand-red' : 'w-5 bg-white/40 hover:bg-white/60'
               }`}
             />
           ))}
         </div>
 
-        <div className="mt-6">
-          <PrimaryButton
-            fullWidth
-            size="lg"
-            onClick={handleNext}
-            icon={isLast ? undefined : <ArrowRight className="h-4 w-4" />}
-          >
-            {isLast ? 'Get Started' : 'Next'}
-          </PrimaryButton>
-        </div>
+        <button
+          type="button"
+          onClick={handleNext}
+          className="flex w-full items-center justify-center rounded-full bg-brand-red py-3.5 text-[15px] font-semibold text-white shadow-lg transition hover:bg-brand-red-hover active:scale-[0.99]"
+        >
+          {isLast ? 'Finish' : 'Next'}
+        </button>
       </div>
     </div>
   );
