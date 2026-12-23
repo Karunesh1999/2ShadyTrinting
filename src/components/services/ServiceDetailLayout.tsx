@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   ChevronDown,
-  Phone,
+  Calendar,
   Sparkles,
   FileText,
 } from 'lucide-react';
@@ -11,7 +11,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { ServiceItem } from '../../types/service';
 import { GALLERY_ITEMS } from '../../data/gallery';
 import { FAQS } from '../../data/faq';
-import { BUSINESS } from '../../data/business';
 import { SecondaryLayout } from '../layout/SecondaryLayout';
 
 interface ServiceDetailLayoutProps {
@@ -29,13 +28,13 @@ export function ServiceDetailLayout({ service }: ServiceDetailLayoutProps) {
 
   const bottomBar = (
     <div className="flex gap-2.5">
-      <a
-        href={BUSINESS.phoneHref}
+      <Link
+        to={`/appointment?service=${encodeURIComponent(service.title)}`}
         className="inline-flex flex-1 items-center justify-center gap-2 rounded-btn border border-brand-border bg-brand-surface px-4 py-3 text-[13px] font-bold text-brand-black transition hover:bg-neutral-50"
       >
-        <Phone className="h-4 w-4" />
-        Call Now
-      </a>
+        <Calendar className="h-4 w-4" />
+        Book Now
+      </Link>
       <Link
         to={`/quote?service=${encodeURIComponent(service.title)}`}
         className="inline-flex flex-[1.4] items-center justify-center gap-2 rounded-btn bg-brand-red px-4 py-3 text-[13px] font-bold text-white shadow-button transition hover:bg-brand-red-dark"

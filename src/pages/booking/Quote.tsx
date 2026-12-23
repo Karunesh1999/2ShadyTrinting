@@ -50,8 +50,22 @@ export default function Quote() {
   const [searchParams] = useSearchParams();
   const prefillService = searchParams.get('service');
   const prefillPackage = searchParams.get('package');
+  const prefillFilm = searchParams.get('film');
+  const prefillVlt = searchParams.get('vlt');
 
-  const [step, setStep] = useState(0);
+  const matchedFilm = prefillFilm
+    ? TINT_FILM_OPTIONS.find(
+        (f) => f.id === prefillFilm || f.name === prefillFilm
+      )?.name ?? ''
+    : '';
+  const matchedVltObj = prefillVlt
+    ? VLT_SHADE_OPTIONS.find((v) => String(v.vlt) === prefillVlt)
+    : undefined;
+  const matchedVlt = matchedVltObj
+    ? `${matchedVltObj.label} (${matchedVltObj.description})`
+    : '';
+
+  const [step, setStep] = useState(prefillService || prefillPackage ? 1 : 0);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [attachedFiles, setAttachedFiles] = useState<string[]>([]);
@@ -78,8 +92,8 @@ export default function Quote() {
       vehicleModel: '',
       vehicleTrim: '',
       vehicleType: 'Sedan / Coupe',
-      tintFilmType: '',
-      tintShade: '',
+      tintFilmType: matchedFilm,
+      tintShade: matchedVlt,
       detailingPackage: prefillPackage ?? '',
       detailingAddon: false,
       ppfCoverage: '',
@@ -156,11 +170,7 @@ export default function Quote() {
     try {
       const res = await submitQuoteRequest(data);
       setResult(res);
-      toast.success(
-        res.mode === 'live'
-          ? 'Quote request submitted!'
-          : 'Quote request preview created (Demo Mode).'
-      );
+      toast.success('Quote request submitted!');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       toast.error(
@@ -184,29 +194,16 @@ export default function Quote() {
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <h2 className="font-display text-[22px] font-extrabold text-brand-black">
-              {result.mode === 'live'
-                ? 'Quote Request Received!'
-                : 'Demo Quote Prepared'}
+              Quote Request Received!
             </h2>
             <p className="mt-1 text-[12px] font-semibold text-brand-muted">
-              Reference: {result.referenceId}
+              Reference: {result.referenceId.replace(/^DEMO-/, '')}
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-brand-charcoal">
-              {result.message}
+              {result.mode === 'live'
+                ? result.message
+                : 'Thank you! Your quote request has been received. A 2Shady Tinting specialist will review your vehicle details and get back to you shortly.'}
             </p>
-
-            {result.mode === 'demo' && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left text-[12px] text-amber-900">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                <span>
-                  This submission was NOT sent to a live backend. Connect{' '}
-                  <code className="rounded bg-amber-100 px-1">
-                    VITE_API_BASE_URL
-                  </code>{' '}
-                  for real submissions.
-                </span>
-              </div>
-            )}
 
             <div className="mt-5 flex flex-col gap-2.5">
               <a

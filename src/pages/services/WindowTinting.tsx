@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Phone, Shield, Sun, EyeOff, Sparkles } from 'lucide-react';
+import { Calendar, FileText, Shield, Sun, EyeOff, Sparkles } from 'lucide-react';
 import { SecondaryLayout } from '../../components/layout/SecondaryLayout';
 import { ASSETS } from '../../data/assets';
 import { TINT_FILM_OPTIONS, VLT_SHADE_OPTIONS } from '../../data/services';
-import { BUSINESS } from '../../data/business';
 
 export default function WindowTinting() {
   const [selectedVlt, setSelectedVlt] = useState(35);
@@ -17,15 +16,15 @@ export default function WindowTinting() {
 
   const bottomBar = (
     <div className="flex gap-2.5">
-      <a
-        href={BUSINESS.phoneHref}
-        className="inline-flex flex-1 items-center justify-center gap-2 rounded-btn border border-brand-border bg-brand-surface px-4 py-3 text-[13px] font-bold text-brand-black"
-      >
-        <Phone className="h-4 w-4" />
-        Call Now
-      </a>
       <Link
-        to="/quote?service=Window%20Tinting"
+        to="/appointment?service=Window%20Tinting"
+        className="inline-flex flex-1 items-center justify-center gap-2 rounded-btn border border-brand-border bg-brand-surface px-4 py-3 text-[13px] font-bold text-brand-black transition hover:bg-neutral-50"
+      >
+        <Calendar className="h-4 w-4" />
+        Book Now
+      </Link>
+      <Link
+        to={`/quote?service=Window%20Tinting&film=${encodeURIComponent(selectedFilm)}&vlt=${selectedVlt}`}
         className="inline-flex flex-[1.4] items-center justify-center gap-2 rounded-btn bg-brand-red px-4 py-3 text-[13px] font-bold text-white shadow-button"
       >
         <FileText className="h-4 w-4" />
