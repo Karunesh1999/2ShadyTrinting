@@ -154,52 +154,6 @@ export function ServiceDetailLayout({ service }: ServiceDetailLayoutProps) {
             </section>
           )}
 
-          {relatedFaqs.length > 0 && (
-            <section className="space-y-2">
-              <h3 className="text-[16px] font-bold text-brand-black">
-                Frequently Asked Questions
-              </h3>
-              {relatedFaqs.map((faq) => {
-                const isOpen = openFaq === faq.id;
-                return (
-                  <div
-                    key={faq.id}
-                    className="overflow-hidden rounded-card border border-brand-border bg-brand-surface shadow-card"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : faq.id)}
-                      className="flex w-full items-center justify-between gap-3 p-4 text-left"
-                    >
-                      <span className="text-[13px] font-bold text-brand-black">
-                        {faq.question}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-brand-muted transition ${
-                          isOpen ? 'rotate-180 text-brand-red' : ''
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="overflow-hidden"
-                        >
-                          <p className="border-t border-brand-border/70 px-4 pb-4 pt-3 text-[12px] leading-relaxed text-brand-muted">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </section>
-          )}
         </div>
       </div>
     </SecondaryLayout>

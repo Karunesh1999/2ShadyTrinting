@@ -114,24 +114,10 @@ export default function GalleryDetail() {
       </div>
 
       {/* Footer */}
-      <div className="space-y-3 border-t border-white/10 bg-black/90 px-4 py-4 safe-pb">
-        <div>
-          <span className="inline-block rounded-full bg-brand-red px-2.5 py-0.5 text-[10px] font-bold text-white">
-            {item.categoryLabel}
-          </span>
-          <h1 className="mt-1.5 font-display text-[18px] font-bold">
-            {item.title}
-          </h1>
-          <p className="mt-0.5 text-[12px] text-neutral-400">{item.alt}</p>
-        </div>
-
-        <Link
-          to={`/quote?service=${encodeURIComponent(item.categoryLabel)}`}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-btn bg-brand-red px-4 py-3 text-[13px] font-bold text-white shadow-button transition hover:bg-brand-red-dark"
-        >
-          <FileText className="h-4 w-4" />
-          Get a Quote for Similar Work
-        </Link>
+      <div className="border-t border-white/10 bg-black/90 px-4 py-4 safe-pb">
+        <span className="inline-block rounded-full bg-brand-red px-2.5 py-0.5 text-[10px] font-bold text-white">
+          {item.categoryLabel}
+        </span>
       </div>
     </div>
   );

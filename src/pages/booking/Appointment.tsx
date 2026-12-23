@@ -88,17 +88,6 @@ export default function Appointment() {
       subtitle="Request a visit · Confirmed within 24 hrs"
     >
       <div className="space-y-4 px-4 pt-4">
-        <div className="flex items-start gap-3 rounded-card border border-brand-border bg-brand-surface p-3.5 shadow-card">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-          <div className="text-[12px] leading-relaxed text-brand-charcoal">
-            <p className="font-semibold text-brand-black">
-              Appointment Request Policy
-            </p>
-            <p className="mt-0.5 text-brand-muted">
-              {BUSINESS.confirmationPolicy}
-            </p>
-          </div>
-        </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -309,26 +298,6 @@ export default function Appointment() {
             Request Appointment
           </PrimaryButton>
         </form>
-
-        {/* Business Hours Card */}
-        <div className="rounded-card border border-brand-border bg-brand-surface p-4 shadow-card">
-          <h3 className="text-[14px] font-bold text-brand-black">
-            Shop Business Hours
-          </h3>
-          <ul className="mt-2.5 space-y-1.5 text-[12px]">
-            {BUSINESS.hours.map((h) => (
-              <li
-                key={h.day}
-                className="flex items-center justify-between text-brand-charcoal"
-              >
-                <span className="font-medium">{h.day}</span>
-                <span className={h.open ? 'text-brand-muted' : 'font-semibold text-brand-red'}>
-                  {h.hours}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </SecondaryLayout>
   );

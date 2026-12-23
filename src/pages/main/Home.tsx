@@ -6,8 +6,6 @@ import {
   Sparkles,
   Wrench,
   ChevronRight,
-  Info,
-  HelpCircle,
   Settings,
 } from 'lucide-react';
 import { MainLayout } from '../../components/layout/MainLayout';
@@ -85,7 +83,6 @@ export default function Home() {
       <section className="px-4 pt-6">
         <SectionHeader
           title="Why Choose 2Shady"
-          subtitle="Serving Brockton drivers since 1997"
           actionLabel="Our Story"
           actionTo="/about"
         />
@@ -128,25 +125,7 @@ export default function Home() {
 
       <LatestProjects />
 
-      {/* Quick Explore Links */}
-      <section className="px-4 pb-2 pt-5">
-        <div className="grid grid-cols-3 gap-2">
-          {[
-            { label: 'About Us', to: '/about', icon: Info },
-            { label: 'FAQ', to: '/faq', icon: HelpCircle },
-            { label: 'Settings', to: '/settings', icon: Settings },
-          ].map(({ label, to, icon: Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              className="flex flex-col items-center gap-1 rounded-card border border-brand-border bg-brand-surface py-3 text-[11px] font-semibold text-brand-charcoal shadow-card transition hover:border-brand-red/30 hover:text-brand-red"
-            >
-              <Icon className="h-4 w-4 text-brand-muted" />
-              {label}
-            </Link>
-          ))}
-        </div>
-      </section>
+
     </MainLayout>
   );
 }

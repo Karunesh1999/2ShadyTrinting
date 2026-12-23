@@ -27,6 +27,7 @@ const Location = lazy(() => import('../pages/info/Location'));
 const FAQ = lazy(() => import('../pages/info/FAQ'));
 const Privacy = lazy(() => import('../pages/info/Privacy'));
 const Settings = lazy(() => import('../pages/info/Settings'));
+const Profile = lazy(() => import('../pages/info/Profile'));
 
 export function AppRouter() {
   return (
@@ -62,6 +63,7 @@ export function AppRouter() {
         <Route path="/faq" element={<FAQ />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
     </Suspense>

@@ -103,11 +103,11 @@ export default function WindowTinting() {
                       </span>
                     )}
                   </div>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  <div className="mt-2.5 flex flex-nowrap gap-1">
                     {film.highlights.map((h) => (
                       <span
                         key={h}
-                        className="rounded-full bg-brand-bg px-2.5 py-1 text-[10px] font-semibold text-brand-charcoal"
+                        className="whitespace-nowrap rounded-full bg-brand-bg px-2 py-1 text-[10px] font-semibold text-brand-charcoal"
                       >
                         {h}
                       </span>

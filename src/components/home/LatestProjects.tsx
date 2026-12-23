@@ -10,7 +10,6 @@ export function LatestProjects() {
       <div className="px-4">
         <SectionHeader
           title="Latest Projects"
-          subtitle="Real vehicles completed at our Brockton shop"
           actionLabel="View Gallery"
           actionTo="/gallery"
         />
