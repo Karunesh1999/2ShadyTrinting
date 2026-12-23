@@ -1,0 +1,102 @@
+export interface BusinessHour {
+  day: string;
+  hours: string;
+  open: boolean;
+}
+
+export const BUSINESS = {
+  name: '2Shady Tinting & Detailing',
+  shortName: '2Shady Tinting',
+  tagline: 'Precision. Protection. Performance.',
+  heroHeadline: "NEW ENGLAND'S PREMIER TINT & DETAIL",
+  heroSubtitle: 'Serving Brockton & Beyond Since 1997',
+  establishedYear: 1997,
+  vehiclesCompleted: '3K+',
+  addressLine1: '516 Montello St Unit 1',
+  addressLine2: 'Brockton, MA 02302',
+  fullAddress: '516 Montello St Unit 1, Brockton, MA 02302',
+  cityState: 'Brockton, MA',
+  phone: '(617) 828-0887',
+  phoneHref: 'tel:+16178280887',
+  email: 'sales@2shadytinting.com',
+  emailHref: 'mailto:sales@2shadytinting.com',
+  websiteUrl: 'https://www.2shadytinting.com/',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=516+Montello+St+Unit+1,+Brockton,+MA+02302',
+  googleReviewUrl:
+    'https://www.google.com/maps/search/?api=1&query=2Shady+Tinting+516+Montello+St+Brockton+MA',
+  confirmationPolicy:
+    'All appointment requests are reviewed by our team and confirmed by phone or email within 24 hours.',
+  depositNotice:
+    'A $50 deposit (Cash App, Venmo, or Zelle) is required by the shop to hold a confirmed appointment.',
+  depositMethods: [
+    { label: 'Cash App', value: '$thedonjaysaun7' },
+    { label: 'Venmo', value: '@Jason-Rosenwald-1' },
+    { label: 'Zelle', value: '(617) 828-0887 (Jason Rosenwald)' },
+  ],
+  hoursSummary: {
+    weekdays: 'Mon–Fri: 9 AM – 6 PM',
+    saturday: 'Sat: 10 AM – 4 PM',
+    sunday: 'Sun: Closed',
+  },
+  hours: [
+    { day: 'Monday', hours: '9:00 AM – 6:00 PM', open: true },
+    { day: 'Tuesday', hours: '9:00 AM – 6:00 PM', open: true },
+    { day: 'Wednesday', hours: '9:00 AM – 6:00 PM', open: true },
+    { day: 'Thursday', hours: '9:00 AM – 6:00 PM', open: true },
+    { day: 'Friday', hours: '9:00 AM – 6:00 PM', open: true },
+    { day: 'Saturday', hours: '10:00 AM – 4:00 PM', open: true },
+    { day: 'Sunday', hours: 'Closed', open: false },
+  ] as BusinessHour[],
+  timeSlots: [
+    '9:00 AM',
+    '9:30 AM',
+    '10:00 AM',
+    '10:30 AM',
+    '11:00 AM',
+    '11:30 AM',
+    '12:00 PM',
+    '12:30 PM',
+    '1:00 PM',
+    '1:30 PM',
+    '2:00 PM',
+    '2:30 PM',
+    '3:00 PM',
+    '3:30 PM',
+    '4:00 PM',
+    '4:30 PM',
+    '5:00 PM',
+  ],
+  saturdayTimeSlots: [
+    '10:00 AM',
+    '10:30 AM',
+    '11:00 AM',
+    '11:30 AM',
+    '12:00 PM',
+    '12:30 PM',
+    '1:00 PM',
+    '1:30 PM',
+    '2:00 PM',
+    '2:30 PM',
+    '3:00 PM',
+    '3:30 PM',
+  ],
+  highlights: [
+    'Licensed & Insured',
+    'Lifetime Warranty on All Tint',
+    'Same-Day & Next-Day Availability',
+    '4.9★ Google Rating',
+    'Locally Owned Since 1997',
+  ],
+  serviceAreas: [
+    'Brockton',
+    'Stoughton',
+    'Randolph',
+    'Avon',
+    'Bridgewater',
+    'Abington',
+    'Easton',
+    'Whitman',
+  ],
+  appVersion: '1.0.0',
+} as const;
