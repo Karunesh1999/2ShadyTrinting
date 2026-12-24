@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
+  Bot,
   CalendarCheck,
   Car,
   ChevronRight,
@@ -96,6 +97,18 @@ export default function Profile() {
               </span>
               <ChevronRight className="h-4 w-4 text-brand-muted" />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-2shady-ai'))}
+              className="flex w-full items-center justify-between border-t border-brand-border/70 px-4 py-3.5 text-left text-[13px] font-semibold text-brand-black transition hover:bg-neutral-50"
+            >
+              <span className="flex items-center gap-3">
+                <Bot className="h-4 w-4 text-brand-red" />
+                <span>2Shady AI</span>
+              </span>
+              <ChevronRight className="h-4 w-4 text-brand-muted" />
+            </button>
           </div>
         </section>
 

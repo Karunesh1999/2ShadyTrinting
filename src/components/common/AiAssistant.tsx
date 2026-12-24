@@ -41,6 +41,12 @@ export function AiAssistant() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener('open-2shady-ai', handleOpen);
+    return () => window.removeEventListener('open-2shady-ai', handleOpen);
+  }, []);
+
+  useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isOpen]);
 
@@ -90,23 +96,6 @@ export function AiAssistant() {
 
   return (
     <>
-      {/* Floating AI Trigger Button */}
-      <div className="pointer-events-none fixed bottom-24 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 px-4 md:max-w-[460px] xl:max-w-[440px]">
-        <div className="flex justify-end">
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsOpen(true)}
-            aria-label="Open 2Shady AI Assistant"
-            className="pointer-events-auto flex items-center gap-2 rounded-full bg-brand-red px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-red/30 transition-colors hover:bg-brand-red/90"
-          >
-            <Bot className="h-4 w-4" />
-            <span>2Shady AI</span>
-          </motion.button>
-        </div>
-      </div>
-
       {/* AI Assistant Drawer / Modal */}
       <AnimatePresence>
         {isOpen && (
